@@ -15,6 +15,7 @@ const slides = [
 ];
 
 const productGrid = document.getElementById('productGrid');
+const catalogPreview = document.getElementById('catalogPreview');
 const productCounter = document.getElementById('productCounter');
 const productSort = document.getElementById('productSort');
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
@@ -179,6 +180,7 @@ function visibleProducts() {
 }
 
 function renderProducts() {
+  catalogPreview.hidden = !catalogLoading && !catalogUnavailable && products.length > 0;
   if (catalogLoading) {
     productCounter.textContent = 'CARGANDO';
     productGrid.innerHTML = '<p class="no-products">Consultando los modelos disponibles…</p>';
@@ -195,7 +197,7 @@ function renderProducts() {
   productGrid.innerHTML = filtered.map((product, index) => `
     <article class="product-card" style="animation-delay:${index * 65}ms">
       <div class="product-art">
-        ${product.imageUrl ? `<img class="product-photo live-product-photo" src="${escapeProductHtml(product.imageUrl)}" alt="${escapeProductHtml(product.name)}" loading="lazy">` : product.isCatalogProduct ? `<div class="product-photo product-placeholder" role="img" aria-label="Fotografía pendiente de ${escapeProductHtml(product.name)}"><span>Fotografía próximamente</span></div>` : `<div class="product-photo product-shot ${product.imageClass}" role="img" aria-label="Imagen ilustrativa de ${escapeProductHtml(product.name)}"></div>`}
+        ${product.imageUrl ? `<img class="product-photo live-product-photo" src="${escapeProductHtml(product.imageUrl)}" alt="${escapeProductHtml(product.name)}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async">` : product.isCatalogProduct ? `<div class="product-photo product-placeholder" role="img" aria-label="Fotografía pendiente de ${escapeProductHtml(product.name)}"><span>Fotografía próximamente</span></div>` : `<div class="product-photo product-shot ${product.imageClass}" role="img" aria-label="Imagen ilustrativa de ${escapeProductHtml(product.name)}"></div>`}
         <span class="product-badge">${escapeProductHtml(product.badge)}</span>
         <button type="button" class="product-heart ${favorites.has(product.id) ? 'is-favorite' : ''}" data-favorite="${escapeProductHtml(product.id)}" aria-label="${favorites.has(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}: ${escapeProductHtml(product.name)}" aria-pressed="${favorites.has(product.id)}">${heartIcon}</button>
         <button type="button" class="product-quick" data-quick-view="${escapeProductHtml(product.id)}" aria-label="Ver detalles de ${escapeProductHtml(product.name)}">Vista rápida</button>
@@ -479,7 +481,7 @@ function updateScrollDetails() {
   document.getElementById('scrollIndicator').style.width = `${progress}%`;
   const footer = document.querySelector('.site-footer');
   const footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
-  document.querySelector('.floating-whatsapp').classList.toggle('is-visible', window.scrollY > 440 && !footerVisible);
+  document.querySelector('.floating-whatsapp').classList.toggle('is-visible', !footerVisible);
   const position = window.scrollY + window.innerHeight * .4;
   let currentSection = '';
   navLinks.forEach(link => {
