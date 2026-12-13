@@ -898,3 +898,16 @@ body { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .product-card { animation: none; }
 }
+
+
+/* Evita recortes en la campaña cuando se apila en pantallas estrechas. */
+@media (max-width: 650px) {
+  .hero { height: auto; min-height: 0; max-height: none; }
+  .hero-copy-wrap { height: auto; min-height: 0; flex: 0 0 auto; padding: 36px 24px 24px; }
+  .hero h2 { min-height: 0; font-size: clamp(43px,10vw,63px); }
+  .hero-description { min-height: 0; margin: 16px 0 22px; }
+  .hero-footer { margin-top: 24px; }
+  .hero-visual { height: clamp(350px,115vw,545px); min-height: 0; flex: none; }
+  .hero-visual-top { right: 104px; left: 18px; font-size: 8px; letter-spacing: .1em; }
+  .hero-visual-top span:last-child { display: none; }
+}
